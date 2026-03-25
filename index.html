@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dia 3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true">
+    <span>❤</span><span>♡</span><span>❤</span><span>♡</span><span>❤</span><span>♡</span>
+  </div>
+
+  <main class="page">
+    <section class="card intro-card" id="introCard">
+      <p class="chapter">Parte 3 de 6</p>
+      <h1>Surpresa número 3 do nosso dia!!!! 💖</h1>
+      <p class="intro-text">
+        Até aqui, você já passou por duas etapas do meu jeitinho de te amar.
+        Mas hoje eu quis fazer diferente: nada de só ler... hoje você vai <strong>jogar</strong>.
+      </p>
+      <p class="intro-text">
+        Então prepare esse cabeção para se desafiar, não tem nada dificíl aqui te prometo.
+      </p>
+      <p class="intro-text final-intro">
+        E dessa vez eu preparei <strong>cinco fases</strong> dentro do mesmo site.<br>
+        Primeiro você vai capturar os corações, depois encarar uma memória especial, passar por um quiz, acertar o momento certo... e por fim montar a revelação final. ✨
+      </p>
+
+      <button class="primary-btn" id="startBtn">Começar os jogos</button>
+    </section>
+
+    <section class="card countdown-card hidden" id="countdownCard">
+      <p class="countdown-label" id="countdownLabel">Preparando a fase...</p>
+      <div class="countdown-number" id="countdownNumber">3</div>
+      <p class="countdown-sub" id="countdownSub">Sua fase está prestes a começar... 🩵</p>
+    </section>
+
+    <section class="card game-card hidden" id="heartsCard">
+      <div class="phase-header">
+        <div>
+          <p class="chapter">Fase 1</p>
+          <h2>Caça aos corações</h2>
+        </div>
+        <div class="phase-badge">1/5</div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-box score-box">
+          <span class="hud-label">Corações</span>
+          <strong id="scoreValue">0</strong>
+          <span class="hud-total">/ 14</span>
+        </div>
+
+        <div class="hud-box timer-box" id="timerBox">
+          <span class="hud-label">Tempo</span>
+          <strong id="timerValue">20</strong>
+          <span class="hud-total">s</span>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-top">
+          <span>Nível do amor</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <p class="instructions">
+        Clique nos corações antes que o tempo acabe. Quando você completar a missão,
+        a próxima fase será desbloqueada. 💌
+      </p>
+
+      <div class="playground" id="playground"></div>
+    </section>
+
+    <section class="card transition-card hidden" id="transitionCard">
+      <p class="chapter done">Fase concluída</p>
+      <h2>Você passou da primeira fase 💖</h2>
+      <p>
+        Sabia que você ia conseguir. Mas agora vem a parte mais especial:
+        uma fase feita para testar a sua memória sobre nós.
+      </p>
+      <p class="clue">
+        <strong>Próxima fase:</strong><br>
+        encontre os pares certos e desbloqueie mais uma parte dessa surpresa.
+      </p>
+      <button class="primary-btn" id="phase2Btn">Ir para a Fase 2</button>
+    </section>
+
+    <section class="card memory-card hidden" id="memoryCard">
+      <div class="phase-header">
+        <div>
+          <p class="chapter">Fase 2</p>
+          <h2>Memória do amor</h2>
+        </div>
+        <div class="phase-badge">2/5</div>
+      </div>
+
+      <div class="memory-top">
+        <div class="hud-box memory-box">
+          <span class="hud-label">Pares encontrados</span>
+          <strong id="pairsValue">0</strong>
+          <span class="hud-total">/ 6</span>
+        </div>
+        <div class="hud-box moves-box">
+          <span class="hud-label">Tentativas</span>
+          <strong id="movesValue">0</strong>
+        </div>
+      </div>
+
+      <p class="instructions">
+        Toque nas cartas para virar e encontre os pares iguais.
+        Cada símbolo representa um pedacinho da nossa história. 💞
+      </p>
+
+      <div class="memory-grid" id="memoryGrid"></div>
+    </section>
+
+
+    <section class="card quiz-card hidden" id="quizCard">
+      <div class="phase-header">
+        <div>
+          <p class="chapter">Fase 3</p>
+          <h2>Quiz do nosso amor</h2>
+        </div>
+        <div class="phase-badge">3/5</div>
+      </div>
+
+      <div class="quiz-top">
+        <div class="hud-box quiz-box">
+          <span class="hud-label">Pergunta</span>
+          <strong id="quizStepValue">1</strong>
+          <span class="hud-total">/ 5</span>
+        </div>
+        <div class="hud-box quiz-box">
+          <span class="hud-label">Acertos</span>
+          <strong id="quizScoreValue">0</strong>
+          <span class="hud-total">/ 5</span>
+        </div>
+      </div>
+
+      <p class="instructions">
+        Agora são perguntas bem faceis, mas pense bem em!!!!
+      </p>
+
+      <div class="quiz-panel">
+        <p class="quiz-question" id="quizQuestion">Pergunta aqui</p>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p class="quiz-feedback hidden" id="quizFeedback"></p>
+        <button class="primary-btn hidden" id="nextQuestionBtn">Próxima pergunta</button>
+      </div>
+    </section>
+
+
+
+    <section class="card timing-card hidden" id="timingCard">
+      <div class="phase-header">
+        <div>
+          <p class="chapter">Fase 4</p>
+          <h2>O momento certo</h2>
+        </div>
+        <div class="phase-badge">4/5</div>
+      </div>
+
+      <div class="timing-top">
+        <div class="hud-box quiz-box">
+          <span class="hud-label">Acertos</span>
+          <strong id="timingHitsValue">0</strong>
+          <span class="hud-total">/ 3</span>
+        </div>
+        <div class="hud-box quiz-box">
+          <span class="hud-label">Rodada</span>
+          <strong id="timingRoundValue">1</strong>
+          <span class="hud-total">/ 5</span>
+        </div>
+      </div>
+
+      <p class="instructions">
+        Agora vem o tiro ao alvo: clique no botão <strong>exatamente quando o marcador estiver dentro do polvo</strong>.
+        Aquele dia no barigui você tirou sarro de mim, quero ver a tigrona agora. 🐙
+      </p>
+
+      <div class="timing-panel">
+        <div class="timing-track-wrap">
+          <div class="timing-track">
+            <div class="timing-target" id="timingTarget">🐙</div>
+            <div class="timing-marker" id="timingMarker"></div>
+          </div>
+        </div>
+        <p class="quiz-feedback" id="timingFeedback">Espere o marcador entrar no polvo e clique.</p>
+        <button class="primary-btn" id="timingActionBtn">Acertar o momento</button>
+      </div>
+    </section>
+
+    <section class="card reveal-card hidden" id="revealCard">
+      <div class="phase-header">
+        <div>
+          <p class="chapter">Fase 5</p>
+          <h2>Montando a revelação</h2>
+        </div>
+        <div class="phase-badge">5/5</div>
+      </div>
+
+      <div class="reveal-top">
+        <div class="hud-box quiz-box">
+          <span class="hud-label">Palavra</span>
+          <strong id="revealStepValue">1</strong>
+          <span class="hud-total">/ 6</span>
+        </div>
+        <div class="hud-box quiz-box">
+          <span class="hud-label">Sequência montada</span>
+          <strong id="revealBuiltValue">0</strong>
+          <span class="hud-total">/ 6</span>
+        </div>
+      </div>
+
+      <p class="instructions">
+        Última fase: toque nas palavras na <strong>ordem certa</strong> para montar a mensagem final.
+        É igual Deus juntando nós dois, vai encaixar perfeitamente. 💌
+      </p>
+
+      <div class="reveal-panel">
+        <div class="reveal-slots" id="revealSlots"></div>
+        <div class="reveal-words" id="revealWords"></div>
+        <p class="quiz-feedback" id="revealFeedback">Comece escolhendo a primeira palavra da frase.</p>
+        <button class="primary-btn hidden" id="revealRetryBtn">Tentar novamente</button>
+      </div>
+
+    </section>
+
+    
+    <section class="card result-card hidden" id="resultCard">
+      <div class="letter-layout">
+        <div class="photo-rail photo-rail-left" aria-hidden="true">
+          <div class="photo-track photo-track-down">
+            <img src="Fotonossa1.jpg" alt="">
+            <img src="Fotonossa2.jpg" alt="">
+            <img src="Fotonossa3.jpg" alt="">
+            <img src="Fotonossa4.jpg" alt="">
+            <img src="Fotonossa5.jpg" alt="">
+            <img src="Fotonossa6.jpg" alt="">
+            <img src="Fotonossa1.jpg" alt="">
+            <img src="Fotonossa2.jpg" alt="">
+            <img src="Fotonossa3.jpg" alt="">
+            <img src="Fotonossa4.jpg" alt="">
+            <img src="Fotonossa5.jpg" alt="">
+            <img src="Fotonossa6.jpg" alt="">
+          </div>
+        </div>
+
+        <div class="letter-center">
+          <p class="chapter done">Nível completo</p>
+          <h2>Uma cartinha para você 💌</h2>
+          <p class="letter-intro">
+            Depois de todas as fases, eu queria te deixar um espaço só nosso.
+            Aqui é onde entra a parte mais importante: aquilo que eu sinto por você.
+          </p>
+
+          <div class="letter-paper">
+            <label for="loveLetter" class="letter-label">Você é a pessoa da minha vida...</label>
+            <textarea id="loveLetter" class="love-letter-input" placeholder="Meu amor,
+
+depois desses joguinhos vamos para a parte principal kkkkkk, e ai gostou deles? Eu pensei em fazer alguns mais elaborados mas fiquei com medo que ficasse muito dificíl então foram esses mesmos.
+
+Dessa em diante são as surpresas que eu mais gostei de fazer, cada uma que está passando eu estou deixando mais elaborada e mais completa, voltei a tomar gosto de programar kkkkkk. Então se prepare para bastante cartinhas agora!!!
+
+A cartinha principal vai ser no sabado mesmo, isso não vai ser surpresa então quero que chore só nela tá? (mesmo dizendo que está fria creio muito que vai gostar dela) Então por enquanto vamos nos divertir, fazendo esses joguinhos eu fui pensando em cada coisa para colocar neles, cada ideia que me veio na mente e cada memória nossa que foi vindo que foi muito gostoso tudo isso. Eu já te falei que em muitas vezes no meu dia, quando ele está uma merda, quando ele está dificíl eu foco meus pensamentos em nós e isso vai me acalmando, vai passando todo sentimento ruim que sinto. Semana passada estava muito pensativo sobre a neu rolandi, não conversamos nada sobre isso ainda mas esse período meu lá em tranmissões está sendo no minímo complicado, muita coisa nova, muitas pessoas novas, e principalmente pessoas que mandam lá estão depositando uma confiança no meu trabalho que meu Deus kkkkk eu sei que isso é bom, significa que o que ouviram da minha pessoa fez eles me quererem mas ao mesmo tempo estou fazendo tantas coisas que nunca fiz e com a responsabilidade de dar certo que fico até nervoso as vezes mas sabe o que eu fazia quando estava nessa situação? Tirava minha aliança e ficava olhando para o Crivellaro, pensando em tudo o que está por vir ainda, que quero mais do que tudo que na minha outra mão tenha uma igual a essa só que de ouro.
+E isso me fazia fazer tudo tão motivado que você não tem ideia. E porque decidi falar isso agora? Porque a 3 semanas atrás isso era totalmente o contrario, sabe quando você fica sem chão? Fica sem propósito? Meu mundo tinha literalmente acabado, eu não conseguia fazer outra coisa além de chorar e ficar depressivo o dia inteiro, e talvez a parte mais dificíl de tudo foi eu colocar a minha cabeça no lugar, de perceber que se eu não estivesse bem eu não conseguiria te reconquistar novamente e te ter na minha vida. Então eu fiz isso, quando era impossivel não pensar em algo diferente que não era você eu estava lá tentando não me destruir por tudo, essa sem sombra de duvidas foi a pior parte da minha vida, foi um sentimento diario que não consigo explicar para ninguem o vazio que estava dentro de mim.
+E esse vazio tinha nome e sobrenome kkkkk Julia Crivellaro. E meu amorzinho, realmente é isso, desde o segundo que você me mandou aquela mensagem na academia eu já sabia disso, eu era apaixonado por você antes mesmo de ouvir o tom da sua voz e quando eu consegui finalmente te ter você entrou de um jeito na minha vida que não tem como mais eu viver sem você, o meu mundo fica tão cinza sem você porque é você que colore todo santo dia a minha vida. 
+
+Com tudo o que aconteceu, com tudo o que passamos, eu não quero mais perder tempo, eu quero te amar de um jeito que eu nunca amei, eu não quero te soltar nunca mais entende? Eu quero mesmo que eu tenha que me foder ir atrás de tudo o que deixamos de fazer até hoje, eu quero a cada dia que passa me tornar mais aquilo que você sempre desejou de mim. Meu amor, você é tudo pra mim, se eu acordo todos os dias buscando isso é por você, é pela ambição de contruir a nossa familia, de ter a nossa casa, dos sonhos de viajar esse mundo com você, temos uma vida inteira ainda pela frente juntos, e temos só essa vida para aproveitar. Pode ter certeza que eu sei que é muito dificíl para você me deixar a ser eu 100% de volta com você, mas se eu tenho um pedido que seja esse, deixa eu voltar a gritar toda hora que eu te amo, sem a parte de te sufocar, de ficar em cima, de tudo o que já falamos e conversamos, mas um amor melhor, um amor que você merece todos os dias! 
+
+Seu presente de amanhã dependerá muito da sua cabecinha tá? Não vou dar spoilers!!! Mas o que vai ganhar amanhã vai te dar um caminho do que irá acontecer nos dois ultimos dias.
+Espero que esteja gostando dessas coisinhas, mesmo que simples né mas espero que esteja se divertindo um pouco.
+Eu te amo minha ruivinha, sem você eu não vivo, sem você eu não sou ninguem. 
+"></textarea>
+          </div>
+
+          <p class="clue">
+            <strong>Dica para amanhã:</strong><br>
+            às vezes, a resposta para um grande momento não aparece de uma vez.<br>
+            ela vem em forma de pista.
+          </p>
+
+          <div class="letter-actions">
+            <button class="secondary-btn" id="copyLetterBtn">Copiar cartinha</button>
+            <button class="primary-btn" id="restartBtn">Jogar tudo de novo</button>
+          </div>
+        </div>
+
+        <div class="photo-rail photo-rail-right" aria-hidden="true">
+          <div class="photo-track photo-track-up">
+            <img src="Fotonossa7.jpg" alt="">
+            <img src="Fotonossa8.jpg" alt="">
+            <img src="Fotonossa9.jpg" alt="">
+            <img src="Fotonossa10.jpg" alt="">
+            <img src="Fotonossa11.jpg" alt="">
+            <img src="Fotonossa12.jpg" alt="">
+            <img src="Fotonossa7.jpg" alt="">
+            <img src="Fotonossa8.jpg" alt="">
+            <img src="Fotonossa9.jpg" alt="">
+            <img src="Fotonossa10.jpg" alt="">
+            <img src="Fotonossa11.jpg" alt="">
+            <img src="Fotonossa12.jpg" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="card fail-card hidden" id="failCard">
+      <p class="chapter done">Quase lá</p>
+      <h2>Você passou pertinho 💗</h2>
+      <p>
+        Tudo bem... até as fases mais bonitas merecem uma segunda tentativa.
+        E eu jogaria quantas vezes fossem necessárias só para continuar vendo o seu sorriso.
+      </p>
+      <button class="primary-btn" id="retryBtn">Tentar novamente</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
